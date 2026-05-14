@@ -1,0 +1,32 @@
+name: Workflow Actions
+
+on:
+  push:
+
+jobs:
+  test_actions:
+    name: Test Actions
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: List files before checkout
+        run: ls
+
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: List files after checkout
+        run: ls
+
+      - name: Hello World Action
+        id: hello
+        uses: actions/hello-world-javascript-action@main
+        with:
+          who-to-greet: Kajal
+
+      - name: Display Time
+        run: echo "Greeting time ${{ steps.hello.outputs.time }}"
+
+      - name: Docker Action
+        uses: docker://hello-world:latest
